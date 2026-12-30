@@ -100,6 +100,10 @@ c.write('build/example')
 
 `ref.mk` 和 `ref*.py` 是两个下游参考源共用的生成、联测、版图、接口与打包工具，从各自子库目录运行。离线检查依赖 AnalogLib，模拟联测还需同级 BGR。具体测试边界见 [VREF](https://github.com/XHTimmo/ics55_vref) 与 [IREF](https://github.com/XHTimmo/ics55_iref)。
 
+## 常开域宏复建
+
+`boot.mk` 和 `boot_release.py` 供同级 [LSI](https://github.com/XHTimmo/ics55_lsi) 和 [AON](https://github.com/XHTimmo/ics55_aon) 复用。从目标宏目录运行 `make test` 检查默认视图、端序、指纹、角覆盖和公开结果；`make verify` 在授权环境重建物理视图、五角提取与仿真，并将本地交付文件按清单打包。打包成功并不关闭 ERC 提示。AON 宏的物理边界不含外接启动支路。
+
 ## 许可
 
 公开原创内容采用 [Apache-2.0](LICENSE)。工艺模型、第三方符号、规则与工具由使用者在授权环境提供，详见 [NOTICE.md](NOTICE.md)。
