@@ -21,3 +21,11 @@ characterize:
 	$(PYTHON) characterize.py --ngspice "$(NGSPICE)" --model "$(MODEL)"
 
 verify: test schematic characterize
+
+PHYS_PYTHON ?= $(COMMUNITY)/.venv/bin/python
+.PHONY: layout pv
+layout:
+	PYTHONPATH="$(COMMUNITY)/tech/klayout/python:$(PYTHONPATH)" $(PHYS_PYTHON) fixture.py
+
+pv: layout
+	TOP=al55_coupon COMMUNITY="$(COMMUNITY)" bash pv.sh

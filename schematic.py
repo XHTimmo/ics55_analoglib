@@ -12,7 +12,11 @@ def placement(line):
     params = ' '.join(fields[model_index+1:])
     if model.startswith('al55_'):
         return model, f'name={name}', zip([(-20, 20*j) for j in range(1, len(nets)+1)], nets, strict=True)
-    if model.startswith('re_'):
+    if model == 'mom_3t':
+        pins = [(0,-30), (0,30), (20,0)]
+        props = ''
+        prefix = 'C'
+    elif model.startswith('re_'):
         pins = [(0,-30), (0,30), (20,0)]
         props = 'format="@spiceprefix@name @pinlist @model w=@w l=@l mr=1 flag_cc=@flag_cc"'
         prefix = 'R'
@@ -46,8 +50,8 @@ def sheet(cell):
     return '\n'.join(lines) + '\n'
 
 
-def check(cells):
-    root = Path(__file__).resolve().parent
+def check(cells, root=None):
+    root = Path(root).resolve() if root else Path(__file__).resolve().parent
     views = root / 'views/xschem'
     out = root / 'build/xschem'
     out.mkdir(parents=True, exist_ok=True)
@@ -63,8 +67,9 @@ def check(cells):
         body = [line.split() for line in text.split('.ends')[0].splitlines()
                 if line.strip() and not line.startswith('*')]
         expected = [['.subckt', cell.name, *cell.pins]] + [d.split() for d in cell.devices]
-        if [row[1:] for row in body] != [row[1:] for row in expected] or any(
-                not row[0].lower().startswith('x') for row in body[1:]):
+        if (not body or body[0] != expected[0] or
+                [row[1:] for row in body] != [row[1:] for row in expected] or any(
+                not row[0].lower().startswith('x') for row in body[1:])):
             raise ValueError(f'Pin, model or parameter mismatch in {netlist}')
     print('Xschem netlists verified:', len(cells))
 

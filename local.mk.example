@@ -1,4 +1,6 @@
 # Absolute paths to a local community ICS55 setup, no spaces.
+COMMUNITY := /path/to/community
+PHYS_PYTHON := $(COMMUNITY)/.venv/bin/python
 MODEL := /path/to/model/ngspice/ICsprout_55LLULP1225_V1p1_hsp.lib
 NGSPICE := /path/to/bin/ngspice
 XSCHEM := /path/to/bin/xschem

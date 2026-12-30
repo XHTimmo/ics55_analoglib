@@ -1,6 +1,6 @@
 # ICS55 AnalogLib
 
-[A-IP](https://github.com/XHTimmo/A-IP) 的可参数化模拟基础单元库，首版面向 3.3 V 电路和带隙基准开发。提供 12 个可组合的子电路、可编辑的 Xschem 原理图和符号、结构化目录、DC 测试平台与 gm/Id 初选工具。当前交付为原理图前仿版本。
+[A-IP](https://github.com/XHTimmo/A-IP) 的可参数化模拟基础单元库，首版面向 3.3 V 电路和带隙基准开发。提供 12 个可组合的子电路、可编辑的 Xschem 原理图和符号、结构化目录、DC 测试平台与 gm/Id 初选工具。提供前仿视图和覆盖全部默认单元的工艺版图测试结构。
 
 ## 直接使用
 
@@ -77,7 +77,22 @@ ngspice 44.2，TT/SS/FF 三组同向 MOS、BJT、电阻角，−40/27/125 °C，
 
 模型在每组仿真均产生告警。ngspice 忽略部分参数（如 `aigs`、`bex`、`gap1`），将 KVSAT 从 1.1 限制到 1.0，并提示 Eta0、Moin 异常。温度趋势、漏电、精度等需用受支持的模型及仿真器复核。`run.json` 的模型摘要仅覆盖入口文件。原始网表、波形、日志与尺寸表保留在本机 `build/dc/`。
 
-未覆盖独立混合工艺角、失配、瞬态启动、噪声、环路稳定性、版图、DRC/LVS、PEX 或实硅。定制参数需单独验证。本库尚无完整 Bandgap，3.6 V 扫描也不能证明器件可靠性或 5 V 兼容性。
+单元级直流表未覆盖独立混合工艺角、失配、瞬态启动、噪声、环路稳定性或实硅。定制参数需单独验证。3.6 V 扫描不能证明器件可靠性或 5 V 兼容性。
+
+## 组合与版图工具
+
+`circuit.Circuit` 按目录端序实例化、展开并检查单元。`physical.Macro` 提供 OD33 MOS、中心 1∶8 PNP、三层 MOM、电阻串、衬底环和金属布线方法。放置顺序、间距和匹配方式由具体电路确定。`mismatch.py` 生成可重复的局部失配实例。`pv.sh`、`pex.py`、`connectivity.py` 和 `reduce.py` 供下游宏执行物理验证、五角 RC 提取、连接图检查及降阶。用法见 [ICS55 BGR](https://github.com/XHTimmo/ics55_ecos_bgr)。
+
+```python
+from circuit import Circuit
+from analoglib import Params
+
+c = Circuit('delta_be', 'small large g')
+c.use('pair', 'ptat_core', 'small large g', Params(pnp_ratio=8))
+c.write('build/example')
+```
+
+配置本机 `COMMUNITY` 和 `PHYS_PYTHON` 后执行 `make pv`。`fixture.py` 在一个 160 × 88 µm 的无 PAD 测试块中实例化 12 个单元，共 52 个器件、32 个端口。分压抽头同时驱动启动支路的检测输入，让 LVS 在串联合并时保留抽头。社区块级 DRC 和天线检查无标记，LVS 匹配。33 个 ERC 提示包括 19 个 PNP 基极接地和 14 个单边供电路径提示，未获工艺豁免。该测试块用于检查生成链路，不能直接作为独立单元版图库签核。
 
 ## 许可
 
