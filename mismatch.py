@@ -1,4 +1,4 @@
-"""Instantiate independent PDK mismatch variables. Adapted from ics55_ecos_por."""
+"""Instantiate independent PDK mismatch variables. Adapted from ics55_por."""
 import random
 import re
 

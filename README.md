@@ -81,7 +81,7 @@ ngspice 44.2，TT/SS/FF 三组同向 MOS、BJT、电阻角，−40/27/125 °C，
 
 ## 组合与版图工具
 
-`circuit.Circuit` 按目录端序实例化、展开并检查单元。`physical.Macro` 提供 OD33 MOS、中心 1∶8 PNP、三层 MOM、电阻串、衬底环和金属布线方法。放置顺序、间距和匹配方式由具体电路确定。`mismatch.py` 生成可重复的局部失配实例。`pv.sh`、`pex.py`、`connectivity.py` 和 `reduce.py` 供下游宏执行物理验证、五角 RC 提取、连接图检查及降阶。用法见 [ICS55 BGR](https://github.com/XHTimmo/ics55_ecos_bgr)。
+`circuit.Circuit` 按目录端序实例化、展开并检查单元。`physical.Macro` 提供 OD33 MOS、中心 1∶8 PNP、三层 MOM、电阻串、衬底环和金属布线方法。放置顺序、间距和匹配方式由具体电路确定。`mismatch.py` 生成可重复的局部失配实例。`pv.sh`、`pex.py`、`connectivity.py` 和 `reduce.py` 供下游宏执行物理验证、五角 RC 提取、连接图检查及降阶。用法见 [ICS55 BGR](https://github.com/XHTimmo/ics55_bgr)。
 
 ```python
 from circuit import Circuit
@@ -98,7 +98,7 @@ c.write('build/example')
 
 `regulator.py` 组合 NMOS 差分对、PMOS 有源负载、高侧输出和串联 RC 补偿。输出端口、反馈节点、补偿和偏置由调用方选择。电压缓冲器让输出直接反馈；电流基准让独立检测支路反馈，再用匹配管复制电流。`en` 拉低只关闭输出上拉，内部偏置仍工作。参数改变后必须在目标负载下重新检查稳定性。
 
-`ref.mk` 和 `ref*.py` 是两个下游参考源共用的生成、联测、版图、接口与打包工具，从各自子库目录运行。离线检查依赖 AnalogLib，模拟联测还需同级 BGR。具体测试边界见 [VREF](https://github.com/XHTimmo/ics55_ecos_vref) 与 [IREF](https://github.com/XHTimmo/ics55_ecos_iref)。
+`ref.mk` 和 `ref*.py` 是两个下游参考源共用的生成、联测、版图、接口与打包工具，从各自子库目录运行。离线检查依赖 AnalogLib，模拟联测还需同级 BGR。具体测试边界见 [VREF](https://github.com/XHTimmo/ics55_vref) 与 [IREF](https://github.com/XHTimmo/ics55_iref)。
 
 ## 许可
 

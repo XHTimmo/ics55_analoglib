@@ -1,4 +1,4 @@
-"""Flat OD33 macro builder adapted from ics55_ecos_por/layout.py. Units: nm."""
+"""Flat OD33 macro builder adapted from ics55_por/layout.py. Units: nm."""
 from collections import defaultdict
 from pathlib import Path
 import json

@@ -1,7 +1,7 @@
 # Shared public and local targets for OD33 reference IPs.
 PYTHON ?= python3
 PHYS_PYTHON ?= $(COMMUNITY)/.venv/bin/python
-BGR ?= ../ics55_ecos_bgr
+BGR ?= ../ics55_bgr
 NGSPICE ?= ngspice
 XSCHEM ?= xschem
 YOSYS ?= yosys

@@ -4,7 +4,7 @@ import klayout.db as k
 from pathlib import Path
 from reference import design
 
-# Derived from ics55_ecos_bgr/interface.py for regulators with an enable input.
+# Derived from ics55_bgr/interface.py for regulators with an enable input.
 ROOT = Path.cwd()
 circuit = design()
 TOP, PORTS = circuit.name, ' '.join(circuit.ports)
