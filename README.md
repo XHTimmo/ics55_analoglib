@@ -94,6 +94,12 @@ c.write('build/example')
 
 配置本机 `COMMUNITY` 和 `PHYS_PYTHON` 后执行 `make pv`。`fixture.py` 在一个 160 × 88 µm 的无 PAD 测试块中实例化 12 个单元，共 52 个器件、32 个端口。分压抽头同时驱动启动支路的检测输入，让 LVS 在串联合并时保留抽头。社区块级 DRC 和天线检查无标记，LVS 匹配。33 个 ERC 提示包括 19 个 PNP 基极接地和 14 个单边供电路径提示，未获工艺豁免。该测试块用于检查生成链路，不能直接作为独立单元版图库签核。
 
+## 带使能的参考源调节电路
+
+`regulator.py` 组合 NMOS 差分对、PMOS 有源负载、高侧输出和串联 RC 补偿。输出端口、反馈节点、补偿和偏置由调用方选择。电压缓冲器让输出直接反馈；电流基准让独立检测支路反馈，再用匹配管复制电流。`en` 拉低只关闭输出上拉，内部偏置仍工作。参数改变后必须在目标负载下重新检查稳定性。
+
+`ref.mk` 和 `ref*.py` 是两个下游参考源共用的生成、联测、版图、接口与打包工具，从各自子库目录运行。离线检查依赖 AnalogLib，模拟联测还需同级 BGR。具体测试边界见 [VREF](https://github.com/XHTimmo/ics55_ecos_vref) 与 [IREF](https://github.com/XHTimmo/ics55_ecos_iref)。
+
 ## 许可
 
 公开原创内容采用 [Apache-2.0](LICENSE)。工艺模型、第三方符号、规则与工具由使用者在授权环境提供，详见 [NOTICE.md](NOTICE.md)。
