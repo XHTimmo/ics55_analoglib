@@ -1,0 +1,20 @@
+AnalogLib composition example: five-transistor OTA plus one bias replica.
+@PREAMBLE@
+Vdd rail 0 {supply}
+Iref rail ref 20u
+Xtail ref tail 0 0 al55_nmos_mirror
+Xinput inp inn left out tail 0 al55_nmos_diffpair
+Xmirror left out rail rail al55_pmos_mirror
+Vdiff dv 0 0
+Bplus inp 0 v=supply/2+v(dv)/2
+Bminus inn 0 v=supply/2-v(dv)/2
+Cload out 0 1p
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+dc Vdiff -0.01 0.01 0.001
+wrdata ota.dat v(out) v(tail) i(Vdd)
+quit
+.endc
+.end

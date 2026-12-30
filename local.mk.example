@@ -1,0 +1,6 @@
+# Absolute paths to a local community ICS55 setup, no spaces.
+MODEL := /path/to/model/ngspice/ICsprout_55LLULP1225_V1p1_hsp.lib
+NGSPICE := /path/to/bin/ngspice
+XSCHEM := /path/to/bin/xschem
+XSCHEM_SHAREDIR := /path/to/share/xschem
+XSCHEMRC := /path/to/ics55/libs.tech/xschem/xschemrc

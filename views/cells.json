@@ -1,0 +1,164 @@
+{
+  "process": "ICS55",
+  "stage": "pre_layout",
+  "parameters": {
+    "wn_um": 4,
+    "wp_um": 8,
+    "length_um": 1,
+    "mirror_ratio": 1,
+    "pnp_ratio": 8,
+    "resistor_ratio": 4,
+    "rw_um": 0.6,
+    "rl_um": 20
+  },
+  "cells": [
+    {
+      "name": "al55_nmos_mirror",
+      "pins": [
+        "ref",
+        "out",
+        "src",
+        "bulk"
+      ],
+      "function": "Unit reference, parallel output units",
+      "symbol": "xschem/al55_nmos_mirror.sym",
+      "schematic": "xschem/al55_nmos_mirror.sch"
+    },
+    {
+      "name": "al55_nmos_diffpair",
+      "pins": [
+        "inp",
+        "inn",
+        "dp",
+        "dn",
+        "tail",
+        "bulk"
+      ],
+      "function": "External tail bias required",
+      "symbol": "xschem/al55_nmos_diffpair.sym",
+      "schematic": "xschem/al55_nmos_diffpair.sch"
+    },
+    {
+      "name": "al55_pmos_mirror",
+      "pins": [
+        "ref",
+        "out",
+        "src",
+        "bulk"
+      ],
+      "function": "Unit reference, parallel output units",
+      "symbol": "xschem/al55_pmos_mirror.sym",
+      "schematic": "xschem/al55_pmos_mirror.sch"
+    },
+    {
+      "name": "al55_pmos_diffpair",
+      "pins": [
+        "inp",
+        "inn",
+        "dp",
+        "dn",
+        "tail",
+        "bulk"
+      ],
+      "function": "External tail bias required",
+      "symbol": "xschem/al55_pmos_diffpair.sym",
+      "schematic": "xschem/al55_pmos_diffpair.sch"
+    },
+    {
+      "name": "al55_active_load",
+      "pins": [
+        "dp",
+        "dn",
+        "bias",
+        "vdd"
+      ],
+      "function": "Matched PMOS current-source loads, external gate bias",
+      "symbol": "xschem/al55_active_load.sym",
+      "schematic": "xschem/al55_active_load.sch"
+    },
+    {
+      "name": "al55_transmission_gate",
+      "pins": [
+        "a",
+        "b",
+        "en",
+        "enb",
+        "vdd",
+        "vss"
+      ],
+      "function": "Complementary controls supplied externally",
+      "symbol": "xschem/al55_transmission_gate.sym",
+      "schematic": "xschem/al55_transmission_gate.sch"
+    },
+    {
+      "name": "al55_pnp_ratio_array",
+      "pins": [
+        "e1",
+        "en",
+        "sub"
+      ],
+      "function": "Diode-connected vertical PNP units, common substrate",
+      "symbol": "xschem/al55_pnp_ratio_array.sym",
+      "schematic": "xschem/al55_pnp_ratio_array.sch"
+    },
+    {
+      "name": "al55_resistor_ratio",
+      "pins": [
+        "hi",
+        "tap",
+        "lo",
+        "sub"
+      ],
+      "function": "Upper to lower segment ratio N:1",
+      "symbol": "xschem/al55_resistor_ratio.sym",
+      "schematic": "xschem/al55_resistor_ratio.sch"
+    },
+    {
+      "name": "al55_ctat_core",
+      "pins": [
+        "vbe",
+        "sub"
+      ],
+      "function": "Forward voltage at externally forced current",
+      "symbol": "xschem/al55_ctat_core.sym",
+      "schematic": "xschem/al55_ctat_core.sch"
+    },
+    {
+      "name": "al55_ptat_core",
+      "pins": [
+        "unit",
+        "bank",
+        "sub"
+      ],
+      "function": "Differential delta-VBE at equal external currents",
+      "symbol": "xschem/al55_ptat_core.sym",
+      "schematic": "xschem/al55_ptat_core.sch"
+    },
+    {
+      "name": "al55_startup_cell",
+      "pins": [
+        "bias",
+        "ready",
+        "vdd",
+        "sub"
+      ],
+      "function": "Active-low PMOS startup injection, external ready",
+      "symbol": "xschem/al55_startup_cell.sym",
+      "schematic": "xschem/al55_startup_cell.sch"
+    },
+    {
+      "name": "al55_trim_resistor",
+      "pins": [
+        "hi",
+        "lo",
+        "b0",
+        "b1",
+        "b2",
+        "sub"
+      ],
+      "function": "Low-side string, high bits bypass 1/2/4 units",
+      "symbol": "xschem/al55_trim_resistor.sym",
+      "schematic": "xschem/al55_trim_resistor.sch"
+    }
+  ]
+}

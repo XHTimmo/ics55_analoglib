@@ -1,0 +1,61 @@
+AnalogLib DC fixture. Generated model, supply and temperature preamble follows.
+@PREAMBLE@
+Vdd rail 0 {supply}
+Vx x 0 0
+* Dimensionless index 0..14. Clamp mirror outputs at complementary voltages.
+Bnm nm 0 v=supply*v(x)/14
+Bpm pm 0 v=supply-v(nm)
+In rail nr 10u
+Ip pr 0 10u
+Xn nr nm 0 0 al55_nmos_mirror
+Xp pr pm rail rail al55_pmos_mirror
+* Differential input -70..70 mV, identical drain voltages.
+Ba a 0 v=supply/2+(v(x)-7)*0.005
+Bb b 0 v=supply/2-(v(x)-7)*0.005
+Vndp ndp 0 {supply/2}
+Vndn ndn 0 {supply/2}
+Vpdp pdp 0 {supply/2}
+Vpdn pdn 0 {supply/2}
+Int nt 0 20u
+Ipt rail pt 20u
+Xnd a b ndp ndn nt 0 al55_nmos_diffpair
+Xpd a b pdp pdn pt rail al55_pmos_diffpair
+Vlp lp 0 {supply/2}
+Vln ln 0 {supply/2}
+Xload lp ln pr rail al55_active_load
+* External bias currents for the thermal primitives.
+Iu rail unit 1u
+Ib rail bank 1u
+Ic rail be 1u
+Xptat unit bank 0 al55_ptat_core
+Xctat be 0 al55_ctat_core
+Vtest top 0 0.1
+Xratio top tap 0 0 al55_resistor_ratio
+* Codes 0..7, then repeat. Keep the resistor string close to ground.
+B0 t0 0 v=supply*(v(x)-2*floor(v(x)/2))
+B1 t1 0 v=supply*(floor(v(x)/2)-2*floor(v(x)/4))
+B2 t2 0 v=supply*(floor(v(x)/4)-2*floor(v(x)/8))
+Vtrim trim 0 0.1
+Xtrim trim 0 t0 t1 t2 0 al55_trim_resistor
+* Even samples: switch off, startup enabled. Odd samples: opposite.
+Benb enb 0 v=supply-v(t0)
+Vsa sa 0 {supply/2+0.005}
+Vsb sb 0 {supply/2-0.005}
+Xsw sa sb t0 enb rail 0 al55_transmission_gate
+Vbias bias 0 0.5
+Xstart bias t0 rail 0 al55_startup_cell
+* Small sizing lookup at |VDS| = VDD/2, bodies tied to sources.
+Vgate gate 0 0
+Bpg pg 0 v=supply-v(gate)
+@SIZING@
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+dc Vx 0 14 1
+wrdata cells.dat v(nm) i(Bnm) i(Bpm) i(Vndp) i(Vndn) i(Vpdp) i(Vpdn) i(Vlp) i(Vln) v(unit) v(bank) v(be) v(tap) i(Vtrim) i(Vsa) i(Vbias)
+dc Vgate 0 2 0.01
+wrdata sizing.dat @PROBES@
+quit
+.endc
+.end

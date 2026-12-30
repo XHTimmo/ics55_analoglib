@@ -1,0 +1,13 @@
+{
+  "simulator": "ngspice-44.2 : Circuit level simulation program",
+  "model_entry": "ICsprout_55LLULP1225_V1p1_hsp.lib",
+  "entry_sha256": "6379536f1c47c38fb2a4aa0013390c115a385d8b13632492b27a67023e62eb79",
+  "netlist_sha256": "8f6b992df855ddf30defeec2f2e00c6fb3f1efda0840d4a20da1fd6c69560719",
+  "bench_sha256": {
+    "bench.cir": "c60ca796d13b59c4f6fe32f2260caf3aa0dc665cabf964d1cc2e65a074db9288",
+    "ota_demo.cir": "75c444421c290d8854adb7a2f12e5e8522214a8ebfdf78e4afc88d29cd25cd16",
+    "characterize.py": "c64a4e9ae18c6a0c235fdf5107be5a3951a6a06709cdfe85a146d69de2037a3a"
+  },
+  "cases": 27,
+  "failed": 0
+}
